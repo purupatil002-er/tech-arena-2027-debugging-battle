@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debugging Battle | TECH ARENA 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">TECH<span>ARENA</span> 2027</div>
+  <div class="security"><i></i> SECURE CHALLENGE</div>
+</header>
+
+<main class="container">
+
+  <section id="registerScreen" class="panel">
+    <div class="eyebrow">TECHNICAL COMPETITION · 2027</div>
+    <h1>DEBUGGING<br><span>BATTLE.</span></h1>
+    <p class="muted">Find the bug. Fix the code. Beat the clock.</p>
+
+    <form id="registerForm">
+      <label>Full name</label>
+      <input id="name" required maxlength="50" placeholder="Enter your name">
+
+      <label>College year</label>
+      <select id="year" required>
+        <option value="">Select year</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+      </select>
+
+      <label>Branch</label>
+      <select id="branch" required>
+        <option value="">Select branch</option>
+        <option>Computer Engineering</option>
+        <option>Information Technology</option>
+        <option>Mechanical Engineering</option>
+        <option>Civil Engineering</option>
+        <option>Electrical Engineering</option>
+        <option>Electronics Engineering</option>
+        <option>Other</option>
+      </select>
+
+      <label>Choose programming language</label>
+      <select id="language" required>
+        <option value="All">Mixed Languages</option>
+        <option value="C">C Programming</option>
+        <option value="C++">C++</option>
+        <option value="Java">Java</option>
+        <option value="Python">Python</option>
+      </select>
+
+      <button class="primary">REGISTER FOR BATTLE →</button>
+    </form>
+
+    <p class="tiny">One participant account. One attempt. No restart.</p>
+  </section>
+
+  <section id="readyScreen" class="panel hidden">
+    <div class="eyebrow">REGISTRATION SUCCESSFUL</div>
+    <h2>YOU'RE IN THE BATTLE.</h2>
+    <p class="muted">Participant ID: <strong id="participantId"></strong></p>
+
+    <div class="rules">
+      <h3>Competition rules</h3>
+      <ul>
+        <li>10 questions per participant.</li>
+        <li>15 minutes total.</li>
+        <li>10 points per correct answer.</li>
+        <li>Switching tabs or leaving the challenge locks your session.</li>
+        <li>Refreshing or reopening an active challenge locks your session.</li>
+        <li>There is no second attempt or restart.</li>
+        <li>Do not use AI tools, search engines or outside assistance.</li>
+      </ul>
+    </div>
+
+    <button id="startBtn" class="primary">START BATTLE →</button>
+  </section>
+
+  <section id="gameScreen" class="hidden">
+    <div class="gameHeader">
+      <div>
+        <div class="eyebrow">LIVE CHALLENGE</div>
+        <h2>DEBUG THE CODE<span>.</span></h2>
+      </div>
+      <div class="timer" id="timer">15:00</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><small>QUESTION</small><strong id="questionNo">1/10</strong></div>
+      <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+      <div class="stat"><small>LANGUAGE</small><strong id="languageTag">C</strong></div>
+    </div>
+
+    <div class="panel challenge">
+      <div class="questionMeta">
+        <span>DEBUGGING CHALLENGE</span>
+        <span>10 POINTS</span>
+      </div>
+
+      <h3 id="question"></h3>
+      <pre id="code"></pre>
+
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback"></p>
+
+      <button id="nextBtn" class="primary" disabled>
+        SUBMIT ANSWER →
+      </button>
+    </div>
+
+    <p class="tiny center">Your active challenge session is monitored.</p>
+  </section>
+
+  <section id="resultScreen" class="panel hidden">
+    <div class="eyebrow">BATTLE COMPLETED</div>
+    <h1>YOUR<br><span>RESULT.</span></h1>
+    <div class="resultScore" id="finalScore">0/100</div>
+
+    <div class="stats">
+      <div class="stat"><small>PLAYER</small><strong id="resultName">—</strong></div>
+      <div class="stat"><small>CORRECT</small><strong id="correctCount">0</strong></div>
+      <div class="stat"><small>VIOLATIONS</small><strong id="violationCount">0</strong></div>
+    </div>
+
+    <p id="resultMessage" class="muted"></p>
+    <p class="tiny">Your attempt has been submitted. No further attempt is available.</p>
+    <button id="printBtn" class="primary">PRINT SCORECARD</button>
+  </section>
+
+  <section id="lockedScreen" class="panel hidden">
+    <div class="eyebrow">SECURITY SYSTEM · SESSION TERMINATED</div>
+    <h1>SESSION<br><span class="red">LOCKED.</span></h1>
+    <p class="muted">
+      Your competition session has been permanently locked.
+      A browser exit or page-switch event was detected.
+    </p>
+
+    <div class="lockCard">
+      <div><small>SESSION STATUS</small><strong>TERMINATED</strong></div>
+      <div><small>RESTART ACCESS</small><strong>NOT AVAILABLE</strong></div>
+      <div><small>PARTICIPANT ID</small><strong id="lockedId">—</strong></div>
+    </div>
+
+    <p class="tiny">Please contact the event organizer if you believe this was an error.</p>
+  </section>
+
+</main>
+
+<footer>TECH ARENA 2027 · DEBUGGING BATTLE</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
